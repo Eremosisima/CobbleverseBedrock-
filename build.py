@@ -142,6 +142,12 @@ def sanitize_bedrock_packs(bp_out: Path, rp_out: Path) -> None:
                 if "*" not in mats and mats:
                     first = next((v for v in mats.values() if isinstance(v, dict)), None)
                     if first: mats["*"] = dict(first)
+                # MaterialInstances can't mix opaque + transparent: uniform render_method per block.
+                render_methods = [m.get("render_method") for m in mats.values() if isinstance(m, dict) and m.get("render_method")]
+                uniform = "alpha_test" if any(rm != "opaque" for rm in render_methods) else "opaque"
+                for mat in mats.values():
+                    if isinstance(mat, dict):
+                        mat["render_method"] = uniform
             # Geometry: copy model next to `models/blocks`.
             geo = components.get("minecraft:geometry")
             geo_id = geo.get("identifier") if isinstance(geo, dict) else (geo if isinstance(geo, str) else None)
