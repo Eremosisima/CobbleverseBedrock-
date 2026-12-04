@@ -26,8 +26,9 @@ BabelCraft/CobbleverseBedrock no porta Java arbitrario ni redistribuye ROMs. La 
 - **Pokemon-Essentials / RPG libre** (revisar licencia; no vendora)
   - turnos, elemental weakness, party/inventory, damage, UI; adaptar a Bedrock `@minecraft/server-ui`.
 - **Bedrock / BabelCraft**
-  - `@minecraft/server`, `@minecraft/server-ui`, `world`, `system`, `ActionFormData`, `player.setDynamicProperty`, `minecraft:inventory`, `minecraft:block`, `minecraft:structure_block`, `.mcstructure`, `minecraft:projectile`, `minecraft:throwable`, `minecraft:food`, `minecraft:block_placer`, `minecraft:material_instances`, `render_controllers`, `molang`.
-  - `scripts/pokemon_data.json`, `scripts/starters.json`, `scripts/battle.js`, `scripts/campfire_recipes.js`, `scripts/campfire_pot.js`.
+  - `@minecraft/server`, `@minecraft/server-ui`, `world`, `system`, `ActionFormData`, `player.setDynamicProperty`, `minecraft:inventory`, `minecraft:block`, `minecraft:structure_block`, `.mcstructure`, `minecraft:projectile`, `minecraft:throwable`, `minecraft:food`, `minecraft:block_placer`, `minecraft:material_instances`, `minecraft:geometry`, `minecraft:collision_box`, `minecraft:selection_box`, `render_controllers`, `molang`.
+  - `scripts/pokemon_data.json`, `scripts/starters.json`, `scripts/battle.js`, `scripts/campfire_recipes.js`, `scripts/campfire_pot.js`, `scripts/pokeball.js`.
+  - **Poké Balls adapted:** `cobblemon:*_ball` + `cobblemon:poke_ball`, custom `cobblemon:pokeball_projectile`, **no `minecraft:snowball`**, `projectileHitEntity`, `projectileHit`, `entityHitEntity`, `itemUse`, `entityDie`, capture + `player.setDynamicProperty`, `cobbleverse:party`, `cobbleverse:pokeball_catches`, `!pokeballs`, `!party`. Not full Cobblemon capture/PC.
   - `CobbleverseBedrock` proyecto independiente usando `out/cobbleverse_converted` + scripts. No Java.
 
 ## REA
@@ -46,7 +47,7 @@ Proyecto independiente en `CobbleverseBedrock/`. Deja en segundo plano el conver
 
 - Bloques `cobblemon:campfire_pot_*`.
 - Click pot -> **usa entidad cojin** `cobblemon:cojin` / `cobbleverse:cojin` / `minecraft:cojin`, fallback `minecraft:armor_stand` named `cojin`.
-- **Form** `@minecraft/server-ui` con **todas las recetas** `CAMPFIRE_RECIPES` (116 en Cobblemon 1.7.3 merged).
+- **Form** `@minecraft/server-ui` con **todas las recetas** `CAMPFIRE_RECIPES` (**127**: Cobblemon 116 + custom 11).
 - Original `cobblemon:cooking_pot_shapeless`, ingredients, result, `seasoningTag`, `seasoningProcessors`.
 - `seasoningTag`, `seasoningProcessors` preservados/display; seasoning effects not full.
 - **Fuente de calor cercana** `nearHeatSource`, `HEAT_RADIUS=1`.
@@ -64,7 +65,7 @@ Proyecto independiente en `CobbleverseBedrock/`. Deja en segundo plano el conver
 - full Showdown gen9
 - full Cobblemon battle
 - full PokéRogue
-- Poké Ball capture
+- full Poké Ball capture parity (adapted `scripts/pokeball.js` capture + dynamic properties; no full Cobblemon PC)
 - full campfire seasoning effects, full recipe output variations, seasoning processors, open/broth blockstates, Pokémon cooking with `seasoningTag` full
 - owned PC/party full
 - Java arbitrary logic

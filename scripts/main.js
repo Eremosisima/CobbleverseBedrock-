@@ -1,5 +1,5 @@
 // BabelCraft: Cobblemon starter selection + basic tutorial (Script API)
-// NOTA: No implementa batalla Pokémon, captura con Poké Balls, PC ni evolución.
+// NOTA: Batalla Pokémon scaffold; Poké Balls adapted capture; no PC Cobblemon completo.
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 
@@ -12,8 +12,8 @@ const TUTORIAL_LINES = [
   "¡Bienvenido a Cobbleverse en Bedrock!",
   "Selecciona tu inicial con el formulario o escribiendo: !starter <nombre>",
   "Ejemplo: !starter bulbasaur | !starter charmander | !starter squirtle",
-  "Este modo tutorial es básico. Las batallas Pokémon no están implementadas en Bedrock.",
-  "Poké Balls se aproximan como objetos lanzables; no capturan Pokémon.",
+  "Este modo tutorial es básico. Battle 2vs2/3vs3 scaffold; no full Cobblemon PC.",
+  "Poké Balls adapted: custom `cobblemon:pokeball_projectile`, capture Pokémon + dynamic property. No PC Cobblemon completo. `!pokeballs`.",
   "Escribe !tutorial para volver a ver esta ayuda.",
   "Escribe !starter para elegir otro inicial.",
 ];
@@ -147,3 +147,6 @@ import "./sniffer.js";
 
 // Berry planting + growth review
 import "./berry.js";
+
+// Adapted Poké Balls: custom projectile + capture, not `minecraft:snowball`
+import "./pokeball.js";
